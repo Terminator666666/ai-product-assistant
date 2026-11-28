@@ -62,7 +62,7 @@ const ratio = (a, b) => {
     await page.locator('#editor-title').waitFor();
     await page.evaluate(() => { document.activeElement.blur(); window.scrollTo(0, 0); });
     await page.screenshot({ path: path.join(output, 'result-desktop.png'), fullPage: true });
-    await page.getByRole('tab', { name: '购买洞察', exact: true }).click();
+    await page.getByRole('tab', { name: '商品分析', exact: true }).click();
     await page.screenshot({ path: path.join(output, 'insights-desktop.png'), fullPage: true });
     await page.getByRole('button', { name: '编辑', exact: true }).click();
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -92,7 +92,7 @@ const ratio = (a, b) => {
     for (const pair of pairs) assert.ok(pair.contrast >= 4.5, `${pair.name} contrast ${pair.contrast}`);
     assert.deepEqual(errors, []);
     const live = await fetch('http://localhost:3000').then(response => response.text());
-    assert.ok(live.includes('好内容，从理解商品开始。'), 'Live server has not picked up UI');
+    assert.ok(live.includes('这个商品，怎么讲？'), 'Live server has not picked up UI');
     await fs.writeFile(path.join(output, 'verification.json'), JSON.stringify({
       fixture: 'Synthetic e2e product/model replies; application, storage, editor and validators are real',
       viewportChecks, contrastChecks: pairs, pageErrors: errors, liveServerUpdated: true

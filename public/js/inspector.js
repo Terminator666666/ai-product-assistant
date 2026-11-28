@@ -6,7 +6,7 @@ import { icon } from './icons.js';
 // Switching the reference panel never recreates or discards the script editor.
 export function inspector(task) {
   const views = [productDetails(task), insights(task)];
-  const tabs = ['商品资料', '购买洞察'].map((label, index) => {
+  const tabs = ['商品资料', '商品分析'].map((label, index) => {
     const tab = el('button', {
       type: 'button', role: 'tab', id: `reference-tab-${index}`,
       'aria-controls': `reference-panel-${index}`, 'aria-selected': String(index === 0),

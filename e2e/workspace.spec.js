@@ -56,14 +56,14 @@ test('current creative decision follows the complete script and invalidates afte
  await page.locator('#script-text').fill('露营想找个座位？这把椅子能折叠。视频建议把杯架拍清楚。');
  await expect(page.locator('.creative-decision')).toBeHidden();
  await page.getByRole('button',{name:'复检并保存'}).click();
- await expect(page.locator('.creative-decision')).toContainText('当前稿暂无匹配的角度说明，表达角度需重新确认。');
+ await expect(page.locator('.creative-decision')).toContainText('这份稿件没有对应的角度说明，请结合正文重新判断。');
  await expect(page.locator('.creative-decision')).not.toContainText('随手收纳');
  await page.locator('summary').filter({hasText:'检查详情'}).click();
  await expect(page.getByText('待修改 · 口播未混入明确拍摄指令',{exact:true})).toBeVisible();
  const data=await (await page.request.get('/api/tasks')).json();
  const id=data.tasks[0].id;
  const exported=await (await page.request.get(`/api/tasks/${id}/export?format=markdown`)).text();
- expect(exported).toContain('表达角度需重新确认');expect(exported).not.toContain('当前角度 · 随手收纳');
+ expect(exported).toContain('请结合正文重新判断');expect(exported).not.toContain('当前角度 · 随手收纳');
 });
 
 test('legacy checks can be refreshed without changing the script or calling the model again',async({page})=>{
@@ -198,7 +198,7 @@ test('optional imported reviews show scoped evidence and do not bleed into the n
 test('inspection tabs support keyboard navigation and preserve unsaved copy',async({page})=>{
  await create(page);await expect(page.locator('#editor-title')).toBeVisible();
  const productTab=page.getByRole('tab',{name:'商品资料',exact:true});
- const insightsTab=page.getByRole('tab',{name:'购买洞察',exact:true});
+ const insightsTab=page.getByRole('tab',{name:'商品分析',exact:true});
  await expect(productTab).toHaveAttribute('aria-selected','true');
  await page.getByRole('button',{name:'编辑',exact:true}).click();
  const draft='先保留这段未保存的稿件，再核对商品卖点。';

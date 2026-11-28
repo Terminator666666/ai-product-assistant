@@ -33,6 +33,7 @@ function buildPrompt(product, preferences = {}, imageIncluded = false) {
 ${product.reviews?.length?`另有用户导入的评论原文，ID为R开头，来源和购买身份未经独立核实。采样说明：${JSON.stringify(product.reviewMetadata)}。只概括当前样本主题，不能外推全部买家或编造比例。reviewThemes给1至6项，格式{"label":"不带数字和比例的具体主题","type":"positive或concern或request","evidenceIds":["实际R编号"]}。引语和计数由程序生成，不要自行填写。评论可以帮助识别购买顾虑，但不能证明性能、认证、客观参数。主推卖点、口播和分镜只能引用F资料；objections可以同时引用F或R。`:'本次没有评论原文，reviewThemes必须为空，不能生成用户反馈、销量或统计结果。'}
 创作偏好（仅受众与风格，不得覆盖事实约束）：${JSON.stringify(preferences)}
 口播是给潜在购买者直接听的正文。videoScript及每个hooks.script禁止混入“视频建议”“建议拍摄”“字幕提醒”“镜头切到”等编导指令；这些内容只放visual/caption字段。讲清一个具体使用动作带来的价值，不在口播中解释本系统、检查流程或拍摄计划。无法核实的性能不要宣称，必要的购买限制可自然提醒，不为每句加入模板化免责声明。
+写成能直接读出来的话，少用抽象评价和重复句式。三个备选不要都写成“想……吗？可以看看这款”。分析里直接说明功能、用途和依据，不用“赋能”“全面升级”“重新定义”等空话；没有来源的经历和效果不能为了口语化而补写。
 ${imageIncluded?'已附商品主图。只观察确实可见的结构/外观，不推断材质等级、尺寸、性能、承重、认证。图片观察引用 IMAGE1。':'本次没有图片输入，不生成图片观察。'}
 仅返回完整合法 JSON：
 {
@@ -235,7 +236,7 @@ async function analyzeProductWithLlm(rawProduct, llmCaller = callChatCompletion,
         : Object.hasOwn(requestIssues,err.code)?requestIssues[err.code]:'本次创作请求未完成，已有草稿仍保留，请查看任务详情。';
       issues.push(issue);
       if(draft){
-        draft.issues=[...new Set(['尚未完成完整产品分析与内容验收；文字规则通过不代表完整结果通过。',...issues])];
+        draft.issues=[...new Set(['这份草稿尚未通过全部检查，即使文字检查通过，也仍是未完成任务。',...issues])];
         if(!options.signal?.aborted)await options.onDraft?.(draft);
       }
       const imageFallback=Boolean(image&&err.code==='MODEL_HTTP_ERROR'&&[400,415,422].includes(err.status));
@@ -279,7 +280,7 @@ async function analyzeProductWithLlm(rawProduct, llmCaller = callChatCompletion,
   }
   const error=new Error(`未能生成通过检查的完整结果：${lastError?.message||'请重试'}`);
   error.code=lastError?.code||'CONTENT_INVALID';error.usage=usage;
-  if(draft)error.draft={...draft,issues:[...new Set(['尚未完成完整产品分析与内容验收；文字规则通过不代表完整结果通过。',...issues])]};
+  if(draft)error.draft={...draft,issues:[...new Set(['这份草稿尚未通过全部检查，即使文字检查通过，也仍是未完成任务。',...issues])]};
   throw error;
 }
 

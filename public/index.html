@@ -15,7 +15,7 @@
       <div class="brand-row">
         <div class="brand">
           <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#spark"></use></svg></span>
-          <div><strong>AI 产品分析助手</strong><small>商品洞察与口播创作</small></div>
+          <div><strong>AI 产品分析助手</strong><small>商品分析与口播编辑</small></div>
         </div>
         <button class="icon-button drawer-close" id="dismiss-menu" type="button" aria-label="关闭任务菜单"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
       </div>
@@ -40,8 +40,8 @@
       <main id="main" class="workspace">
         <section id="intake" aria-labelledby="workspace-title">
           <div class="intro">
-            <h1 id="workspace-title">好内容，从理解商品开始。</h1>
-            <p>放入一个 Amazon 链接，把商品资料变成有依据、能修改的中文口播。</p>
+            <h1 id="workspace-title">这个商品，怎么讲？</h1>
+            <p>粘贴 Amazon 商品链接，看看它适合谁、卖点是什么，再写一份中文口播。</p>
           </div>
           <div class="intake-layout">
             <form id="intake-form" class="intake-form">
@@ -53,7 +53,7 @@
                 </div>
                 <button class="primary submit" type="submit">开始分析<svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></button>
               </div>
-              <p id="url-help" class="hint">支持 Amazon.com、.co.uk、.co.jp、.de、.ca 等官方站点的商品详情链接。</p>
+              <p id="url-help" class="hint">可输入 Amazon.com、.co.uk、.co.jp、.de、.ca 等站点的商品详情链接。部分页面可能因地区限制或访问验证无法获取。</p>
               <div class="intake-options">
                 <details id="preferences-panel">
                   <summary>内容偏好 <span class="muted">可选</span></summary>
@@ -84,8 +84,8 @@
             </form>
             <aside class="delivery-note" aria-labelledby="delivery-title">
               <svg class="icon" aria-hidden="true"><use href="/icons.svg#file"></use></svg>
-              <h2 id="delivery-title">为下一次拍摄做好准备</h2>
-              <p>先判断什么值得讲，再写成自然的口语。</p>
+              <h2 id="delivery-title">分析后会得到什么</h2>
+              <p>一份可以修改的口播，以及对应的拍摄建议。</p>
               <ul>
                 <li>150 字以内的中文口播</li>
                 <li>前 5 秒的开头角度备选</li>
@@ -97,13 +97,13 @@
         </section>
         <div id="screen" aria-live="off">
           <section class="empty-state" aria-labelledby="empty-title">
-            <div class="empty-heading"><h2 id="empty-title">从资料到创作，每一步都能核对</h2><span>提交链接后开始</span></div>
+            <div class="empty-heading"><h2 id="empty-title">写稿前，先看看商品</h2><span>提交链接后开始</span></div>
             <ol class="result-guide">
               <li><span class="guide-number">1</span><div><h3>理解商品</h3><p>整理价格、规格和页面原文，保留来源。</p></div></li>
-              <li><span class="guide-number">2</span><div><h3>找到表达角度</h3><p>从使用场景出发，判断卖点与购买顾虑。</p></div></li>
-              <li><span class="guide-number">3</span><div><h3>打磨口播</h3><p>编辑主稿、比较开头，带着分镜去拍摄。</p></div></li>
+              <li><span class="guide-number">2</span><div><h3>选一个卖点</h3><p>看看谁会用、怎么用，以及购买前要注意什么。</p></div></li>
+              <li><span class="guide-number">3</span><div><h3>编辑口播</h3><p>比较几种写法，修改后重新检查，再导出稿件。</p></div></li>
             </ol>
-            <p class="workspace-note"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shield"></use></svg>来源事实与创作判断分别呈现，发布前仍需人工核对。</p>
+            <p class="workspace-note"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shield"></use></svg>可以展开查看商品原文，发布前请核对稿件。</p>
           </section>
         </div>
         <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>

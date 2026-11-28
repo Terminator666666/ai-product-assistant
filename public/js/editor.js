@@ -94,8 +94,8 @@ export function editor(task, { limit, speechRate, onSaved, reload }) {
     el('h3',{},'当前表达角度'),
     selected?el('strong',{},selected.angle):null,
     selected?.reason?el('p',{},selected.reason):null,
-    selected?el('p',{class:'muted'},'创作判断，尚无投放效果验证。'):
-      el('p',{class:'muted'},'当前稿暂无匹配的角度说明，表达角度需重新确认。'),
+    selected?el('p',{class:'muted'},'这是选稿建议，实际效果还需要试读和发布验证。'):
+      el('p',{class:'muted'},'这份稿件没有对应的角度说明，请结合正文重新判断。'),
     selected?linkedEvidence(selected.evidenceIds,task.rawProduct):null);
   let busy = false;
   const alternatives = [];

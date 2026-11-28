@@ -17,7 +17,7 @@
 - `collection`：按尝试区分自动采集、手动补充和复用资料；历史缺字段为unknown。自动passed表示通过资料验收，不表示价格完整或实测。
 - `requests`：started为仍未结束的请求数，passed/failed/interrupted为诊断状态；另列repair、transportRetry、textFallback实际请求数。planned下一步不算已发送。
 - 图片只计实际完成任务中的analyzed/unavailable，不能将文字降级当成图片成功。
-- 时延只统计有记录的已结束模型调用（包含失败），不是排队至交付的全链路时延；不足20条不输出P95，样本足够也仅是该窗口观测。
+- 时延只统计有记录的已结束模型调用（包含失败），不是排队至交付的从提交到完成的时延；不足20条不输出P95，样本足够也仅是该窗口观测。
 
 ## 故障行动
 

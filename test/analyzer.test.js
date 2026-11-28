@@ -266,7 +266,7 @@ test('an original main script may differ from all alternatives without falsely c
  const {exportTask}=require('../src/exporter');
  const output=exportTask({status:'completed',asin:product.asin,canonicalUrl:'https://www.amazon.com/dp/'+product.asin,
   result,rawProduct:enrichProduct(product),versions:[{id:'initial',script:result.videoScript,qualityCheck:result.qualityCheck}]}).body;
- assert.ok(output.includes('当前稿暂无匹配的角度说明，表达角度需重新确认。'));
+ assert.ok(output.includes('这份稿件没有对应的角度说明，请结合正文重新判断。'));
  assert.ok(!output.includes('当前稿已修改'));
  assert.ok(output.includes('2026-11-27.dimensions'));
 });

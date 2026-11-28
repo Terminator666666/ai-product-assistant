@@ -48,7 +48,7 @@ SQLite 会发出 Node 的实验性功能提示；Playwright 启动时还出现�
 
 各成功主稿带三个开头、分镜、购买洞察与来源编号。原始价格缺失时继续显示“页面未提供”，没有用模型补价格。图片观察只反映可见外观，不代表独立性能实测。
 
-## 实际网页的真实完整闭环
+## 实际网页的真实完整流程
 
 本地生产配置服务在 [http://localhost:3000](http://localhost:3000) 启动后，通过 Edge 页面直接提交 `B09B8V1LZ3`：
 
@@ -68,7 +68,7 @@ SQLite 会发出 Node 的实验性功能提示；Playwright 启动时还出现�
 
 ## 部署准备与尚待完成的验收
 
-已提供 Dockerfile、命名持久化卷的 Compose、非 root 运行、健康检查、环境变量示例和启动部署说明。首轮本机 Docker daemon 未运行；第二轮已启动引擎并通过 Compose 配置校验，但基础镜像注册表连接超时，**镜像构建及容器启动仍未验证**。未创建容器或数据卷。本地 Node 运行与真实浏览器闭环已验证，详见 `container-verification.md`。
+已提供 Dockerfile、命名持久化卷的 Compose、非 root 运行、健康检查、环境变量示例和启动部署说明。首轮本机 Docker daemon 未运行；第二轮已启动引擎并通过 Compose 配置校验，但基础镜像注册表连接超时，**镜像构建及容器启动仍未验证**。未创建容器或数据卷。本地 Node 运行与真实浏览器流程已验证，详见 `container-verification.md`。
 
 本轮未配置公网主机、域名及 GitHub 远程库，未发布公网地址；题目最终提交的部署 URL 和 GitHub 链接仍需落实。
 

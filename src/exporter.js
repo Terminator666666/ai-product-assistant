@@ -45,8 +45,8 @@ function exportTask(task, format = 'markdown') {
     ...(selected?[
       field('当前角度',selected.angle),field('选择理由',selected.reason),
       field('角度依据',(selected.evidenceIds||[]).join('、')),
-      '创作判断，尚无投放效果验证。'
-    ]:['当前稿暂无匹配的角度说明，表达角度需重新确认。']), '',
+      '这是选稿建议，实际效果还需要试读和发布验证。'
+    ]:['这份稿件没有对应的角度说明，请结合正文重新判断。']), '',
     '## 版本与来源', '',
     field('版本', version.id),
     field('保存时间', version.createdAt),
@@ -61,7 +61,7 @@ function exportTask(task, format = 'markdown') {
     ...(info.coreFeatures ?? rawProduct.features ?? []).map(feature => field('特点', feature)),
     ...(info.specifications ?? Object.entries(rawProduct.specs ?? {}).map(([key, value]) => key + ' ' + value))
       .map(specification => field('规格', specification)), '',
-    '## 商品洞察', '',
+    '## 商品分析', '',
     field('目标用户', analysis.targetUsers),
     field('使用场景', analysis.useScenarios),
     field('用户痛点', analysis.painPoints),

@@ -5,8 +5,8 @@ export function insights(task) {
   const analysis = task.result?.productAnalysis || {};
   const raw = task.rawProduct;
   const section = el('section', { class: 'work-section', 'aria-labelledby': 'insights-title' },
-    el('div', { class: 'section-head' }, el('h2', { id: 'insights-title' }, '购买洞察')),
-    el('p', { class: 'muted' }, '基于商品资料的分析')
+    el('div', { class: 'section-head' }, el('h2', { id: 'insights-title' }, '商品分析')),
+    el('p', { class: 'muted' }, '根据页面资料整理，卖点可展开查看原文。')
   );
   const priorities = items(analysis.prioritizedSellingPoints);
   if (priorities.length) {
