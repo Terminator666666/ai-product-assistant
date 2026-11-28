@@ -1,0 +1,23 @@
+{
+  "name": "ai-product-assistant",
+  "version": "2.0.0",
+  "description": "AI 产品分析助手 - 输入 Amazon 商品链接，自动提取商品信息并生成产品分析与短视频中文口播文案",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "test:e2e": "playwright test",
+    "validate:live": "node scripts/validate-live.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1"
+  }
+}

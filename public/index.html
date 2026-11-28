@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15171c">
+  <title>AI 产品分析助手 · 创作工作台</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到工作台</a>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="工作台导航">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="/icons.svg#spark"></use></svg></span>
+          <div><strong>AI 产品分析助手</strong><small>商品洞察与口播创作</small></div>
+        </div>
+        <button class="icon-button drawer-close" id="dismiss-menu" type="button" aria-label="关闭任务菜单"><svg class="icon" aria-hidden="true"><use href="/icons.svg#close"></use></svg></button>
+      </div>
+      <button class="nav-new" id="new-task" type="button"><svg class="icon" aria-hidden="true"><use href="/icons.svg#plus"></use></svg>新建分析</button>
+      <div class="history-head">
+        <h2>任务历史</h2>
+        <button class="icon-button" type="button" id="refresh-history" aria-label="刷新历史" title="刷新历史"><svg class="icon" aria-hidden="true"><use href="/icons.svg#refresh"></use></svg></button>
+      </div>
+      <div id="history" class="history"></div>
+      <button class="history-more" id="more-history" type="button" hidden>加载更多历史</button>
+      <div class="sidebar-footer">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#shield"></use></svg>
+        <p>匿名工作区<small id="retention"></small></p>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <button class="mobile-menu icon-button" type="button" id="open-menu" aria-label="打开任务菜单" aria-controls="sidebar" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="/icons.svg#menu"></use></svg></button>
+        <span class="breadcrumb">创作工作台 <svg class="icon" aria-hidden="true"><use href="/icons.svg#chevron"></use></svg><strong id="page-name">新建分析</strong></span>
+        <span id="service" class="service" role="status">正在连接服务</span>
+      </header>
+      <main id="main" class="workspace">
+        <section id="intake" aria-labelledby="workspace-title">
+          <div class="intro">
+            <h1 id="workspace-title">好内容，从理解商品开始。</h1>
+            <p>放入一个 Amazon 链接，把商品资料变成有依据、能修改的中文口播。</p>
+          </div>
+          <div class="intake-layout">
+            <form id="intake-form" class="intake-form">
+              <div class="form-heading"><svg class="icon" aria-hidden="true"><use href="/icons.svg#link"></use></svg><h2>分析一个商品</h2><span class="format-label">Amazon</span></div>
+              <label class="form-label" for="product-url">商品详情链接</label>
+              <div class="link-row">
+                <div class="url-field">
+                  <input id="product-url" name="url" type="text" inputmode="url" autocomplete="off" required maxlength="2048" aria-describedby="url-help" placeholder="粘贴 https://www.amazon.com/dp/…">
+                </div>
+                <button class="primary submit" type="submit">开始分析<svg class="icon" aria-hidden="true"><use href="/icons.svg#arrow"></use></svg></button>
+              </div>
+              <p id="url-help" class="hint">支持 Amazon.com、.co.uk、.co.jp、.de、.ca 等官方站点的商品详情链接。</p>
+              <div class="intake-options">
+                <details id="preferences-panel">
+                  <summary>内容偏好 <span class="muted">可选</span></summary>
+                  <div class="preferences">
+                    <label>目标受众 <input name="audience" maxlength="100" placeholder="根据商品判断"></label>
+                    <label>发布平台 <input name="platform" maxlength="100" placeholder="通用短视频"></label>
+                    <label>表达风格 <input name="tone" maxlength="100" placeholder="自然口语"></label>
+                  </div>
+                </details>
+                <details id="manual-panel">
+                  <summary>手动补充商品资料 <span class="muted">可选</span></summary>
+                  <label class="manual-field" for="manual-text">用户补充资料</label>
+                  <textarea name="manualText" id="manual-text" rows="5" maxlength="20000" placeholder="粘贴商品标题及可核查的特点、规格等资料。"></textarea>
+                  <p class="hint">页面无法获取时可在这里补充，结果会注明资料来源。</p>
+                </details>
+                <details id="reviews-panel">
+                  <summary>导入评论资料 <span class="muted">可选</span></summary>
+                  <p id="reviews-help" class="hint">请提供与商品 ASIN 一致的 1–50 条评论。系统不会自动核实评论来源或购买身份。文件在本地读取，提交任务时才发送。</p>
+                  <label class="manual-field" for="reviews-file">选择 JSON 文件（最多 150 KB）</label>
+                  <input id="reviews-file" type="file" accept=".json,application/json">
+                  <label class="manual-field" for="reviews-json">评论 JSON</label>
+                  <textarea name="reviewsJson" id="reviews-json" rows="5" spellcheck="false" aria-describedby="reviews-help reviews-example reviews-error"></textarea>
+                  <p id="reviews-example" class="hint">格式示例，请替换 ASIN 和正文占位文字。<code>{"asin":"B0CXT9RSGQ","items":[{"text":"此处替换为原始评论正文"}]}</code> 每条可附上 rating（1–5 的整数）、date（YYYY-MM-DD）及 sourceUrl（同一 Amazon 站点的 HTTPS 评论链接）。</p>
+                  <p class="message error" id="reviews-error" role="alert" hidden></p>
+                </details>
+              </div>
+              <p class="message error" id="intake-error" role="alert" hidden></p>
+            </form>
+            <aside class="delivery-note" aria-labelledby="delivery-title">
+              <svg class="icon" aria-hidden="true"><use href="/icons.svg#file"></use></svg>
+              <h2 id="delivery-title">为下一次拍摄做好准备</h2>
+              <p>先判断什么值得讲，再写成自然的口语。</p>
+              <ul>
+                <li>150 字以内的中文口播</li>
+                <li>前 5 秒的开头角度备选</li>
+                <li>与稿件对应的画面和字幕建议</li>
+              </ul>
+              <p class="delivery-footnote">生成后可以编辑、复检和导出。开头时长为估算，需结合实际试读。</p>
+            </aside>
+          </div>
+        </section>
+        <div id="screen" aria-live="off">
+          <section class="empty-state" aria-labelledby="empty-title">
+            <div class="empty-heading"><h2 id="empty-title">从资料到创作，每一步都能核对</h2><span>提交链接后开始</span></div>
+            <ol class="result-guide">
+              <li><span class="guide-number">1</span><div><h3>理解商品</h3><p>整理价格、规格和页面原文，保留来源。</p></div></li>
+              <li><span class="guide-number">2</span><div><h3>找到表达角度</h3><p>从使用场景出发，判断卖点与购买顾虑。</p></div></li>
+              <li><span class="guide-number">3</span><div><h3>打磨口播</h3><p>编辑主稿、比较开头，带着分镜去拍摄。</p></div></li>
+            </ol>
+            <p class="workspace-note"><svg class="icon" aria-hidden="true"><use href="/icons.svg#shield"></use></svg>来源事实与创作判断分别呈现，发布前仍需人工核对。</p>
+          </section>
+        </div>
+        <div class="sr-only" id="announcement" role="status" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+  <button class="overlay" id="close-menu" type="button" aria-label="关闭任务菜单" hidden></button>
+  <dialog id="delete-dialog" aria-labelledby="delete-title">
+    <h2 id="delete-title">删除任务？</h2>
+    <p>该任务及其分析结果、口播版本会从历史中移除。</p>
+    <p id="delete-error" class="message error" role="alert" hidden></p>
+    <form method="dialog" class="actions">
+      <button type="submit" value="cancel" autofocus>取消</button>
+      <button type="button" id="confirm-delete" class="danger">删除任务</button>
+    </form>
+  </dialog>
+</body>
+</html>

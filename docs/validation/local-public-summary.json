@@ -1,0 +1,182 @@
+{
+  "scope": "Local Windows service via real public Cloudflare HTTPS URL; no independent remote-network test; no uptime guarantee",
+  "publicUrl": "https://implied-market-pack-does.trycloudflare.com",
+  "runs": [
+    {
+      "evidenceFile": "verification-2026-11-27T15-25-15-889Z.json",
+      "startedAt": "2026-11-27T15:25:15.889Z",
+      "finishedAt": "2026-11-27T15:25:41.456Z",
+      "mode": "real_generation",
+      "ok": false,
+      "error": "VALIDATION_FAILED",
+      "checks": {
+        "health": true
+      },
+      "transportFailures": [],
+      "task": null
+    },
+    {
+      "evidenceFile": "verification-2026-11-27T15-30-36-698Z.json",
+      "startedAt": "2026-11-27T15:30:36.698Z",
+      "finishedAt": "2026-11-27T15:30:41.600Z",
+      "mode": "real_generation",
+      "ok": false,
+      "stage": "health",
+      "error": "VALIDATION_FAILED",
+      "checks": {},
+      "transportFailures": [],
+      "task": null
+    },
+    {
+      "evidenceFile": "verification-2026-11-27T15-33-08-597Z.json",
+      "startedAt": "2026-11-27T15:33:08.597Z",
+      "finishedAt": "2026-11-27T15:35:48.844Z",
+      "mode": "real_generation",
+      "ok": true,
+      "stage": "browser_restore",
+      "error": null,
+      "checks": {
+        "health": true,
+        "secureSession": true,
+        "modelConfigured": true,
+        "visionEnabled": true,
+        "historyAccess": true,
+        "content": true,
+        "exports": {
+          "text": true,
+          "markdown": true,
+          "json": true
+        },
+        "isolation": true,
+        "restored": true,
+        "mobileFits": true,
+        "pageErrors": []
+      },
+      "transportFailures": [
+        {
+          "method": "GET",
+          "attempt": 1,
+          "code": "TIMEOUT"
+        }
+      ],
+      "task": {
+        "status": "completed",
+        "characters": 125,
+        "elapsedMs": 105811,
+        "modelCalls": 1,
+        "vision": "analyzed"
+      }
+    },
+    {
+      "evidenceFile": "verification-2026-11-27T15-38-35-780Z.json",
+      "startedAt": "2026-11-27T15:38:35.780Z",
+      "finishedAt": "2026-11-27T15:38:46.416Z",
+      "mode": "read_only",
+      "ok": false,
+      "error": "REQUEST_FAILED",
+      "checks": {},
+      "transportFailures": [],
+      "task": null
+    }
+  ],
+  "availability": {
+    "startedAt": "2026-11-27T15:25:15.685Z",
+    "base": "https://implied-market-pack-does.trycloudflare.com",
+    "samples": [
+      {
+        "round": 1,
+        "ok": true,
+        "status": 200,
+        "ms": 3536
+      },
+      {
+        "round": 2,
+        "ok": false,
+        "code": "TimeoutError",
+        "ms": 10017
+      },
+      {
+        "round": 3,
+        "ok": true,
+        "status": 200,
+        "ms": 2679
+      },
+      {
+        "round": 4,
+        "ok": true,
+        "status": 200,
+        "ms": 2415
+      },
+      {
+        "round": 5,
+        "ok": false,
+        "code": "TimeoutError",
+        "ms": 10010
+      },
+      {
+        "round": 6,
+        "ok": true,
+        "status": 200,
+        "ms": 1678
+      },
+      {
+        "round": 7,
+        "ok": true,
+        "status": 200,
+        "ms": 3908
+      },
+      {
+        "round": 8,
+        "ok": true,
+        "status": 200,
+        "ms": 2023
+      },
+      {
+        "round": 9,
+        "ok": true,
+        "status": 200,
+        "ms": 1132
+      },
+      {
+        "round": 10,
+        "ok": true,
+        "status": 200,
+        "ms": 2687
+      },
+      {
+        "round": 11,
+        "ok": true,
+        "status": 200,
+        "ms": 1514
+      },
+      {
+        "round": 12,
+        "ok": true,
+        "status": 200,
+        "ms": 2359
+      }
+    ],
+    "finishedAt": "2026-11-27T15:26:54.737Z",
+    "passed": 10
+  },
+  "finalAccess": {
+    "at": "2026-11-27T15:42:08.774Z",
+    "base": "https://implied-market-pack-does.trycloudflare.com",
+    "/api/health": {
+      "status": 200,
+      "ms": 2225,
+      "valid": true
+    },
+    "/": {
+      "status": 200,
+      "ms": 3503,
+      "valid": true
+    }
+  },
+  "managedReconnect": {
+    "performed": true,
+    "sameHostnameObserved": true,
+    "readyConnectionsObserved": 4,
+    "permanentHostnameGuaranteed": false
+  }
+}

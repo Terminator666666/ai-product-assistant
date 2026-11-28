@@ -1,0 +1,24 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+*-private.json
+*.log
+AI工程师实习生笔试题.pdf
+.workbuddy/
+data/
+test-results/
+playwright-report/
+artifacts/
+# Keep raw validation/model records local; share only selected summaries.
+docs/validation/*-live.json
+docs/validation/live-*.json
+docs/validation/*-replay.json
+docs/validation/stability-operations.json
+docs/validation/third-model-contract.json
+docs/validation/submission-package.md

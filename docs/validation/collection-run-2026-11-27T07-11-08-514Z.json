@@ -1,0 +1,731 @@
+{
+  "startedAt": "2026-11-27T07:11:08.514Z",
+  "registeredAt": "2026-11-27T07:10:18.683Z",
+  "manifest": "collection-manifest.json",
+  "manifestSha256": "c68c8d6daf5ff2f0adb9454ee91dd4f4262b429f111e870c58a2a73afec190f4",
+  "environment": {
+    "platform": "win32",
+    "node": "v24.14.0",
+    "scope": "runner host"
+  },
+  "timeoutMs": 55000,
+  "concurrency": 2,
+  "mode": "collection_only",
+  "samples": [
+    {
+      "asin": "B0BLS3Y632",
+      "category": "电子产品",
+      "expectedProduct": "Echo Dot 第五代",
+      "url": "https://www.amazon.com/dp/B0BLS3Y632",
+      "ok": true,
+      "elapsedMs": 2375,
+      "title": "Amazon Echo Show 8, With Spatial Audio, Smart Home Hub, ideal for open living spaces, Designed for Alexa+, Charcoal",
+      "featureCount": 8,
+      "specCount": 14,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2374
+        }
+      ]
+    },
+    {
+      "asin": "B0002YTGIQ",
+      "category": "厨房工具",
+      "expectedProduct": "Microplane 刨丝器",
+      "url": "https://www.amazon.com/dp/B0002YTGIQ",
+      "ok": true,
+      "elapsedMs": 2975,
+      "title": "OXO Good Grips 4-Cup Fat Separator",
+      "featureCount": 6,
+      "specCount": 8,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2960
+        }
+      ]
+    },
+    {
+      "asin": "B07W6JMMVJ",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech MX Master 3",
+      "url": "https://www.amazon.com/dp/B07W6JMMVJ",
+      "ok": false,
+      "elapsedMs": 11815,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 326,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 897,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10592,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B00J4S9610",
+      "category": "玩具",
+      "expectedProduct": "LEGO Classic 10696",
+      "url": "https://www.amazon.com/dp/B00J4S9610",
+      "ok": false,
+      "elapsedMs": 11815,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 347,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 881,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10586,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B073Q972JJ",
+      "category": "家居用品",
+      "expectedProduct": "Amazon Basics 床品",
+      "url": "https://www.amazon.com/dp/B073Q972JJ",
+      "ok": false,
+      "elapsedMs": 12591,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 752,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 1246,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10593,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B078GVH2VJ",
+      "category": "个护与健康",
+      "expectedProduct": "Philips OneBlade",
+      "url": "https://www.amazon.com/dp/B078GVH2VJ",
+      "ok": true,
+      "elapsedMs": 3959,
+      "title": "Philips Sonicare 5100 Rechargeable Electric Toothbrush, 1 Brush Head, Black",
+      "featureCount": 7,
+      "specCount": 8,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 3956
+        }
+      ]
+    },
+    {
+      "asin": "B07PXGQC1Q",
+      "category": "电子产品",
+      "expectedProduct": "Echo Studio",
+      "url": "https://www.amazon.com/dp/B07PXGQC1Q",
+      "ok": true,
+      "elapsedMs": 2323,
+      "title": "Apple AirPods Wireless Ear Buds, Bluetooth Headphones with Lightning Charging Case Included, Over 24 Hours of Battery Life, Effortless Setup for iPhone",
+      "featureCount": 6,
+      "specCount": 20,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2322
+        }
+      ]
+    },
+    {
+      "asin": "B0000CCY1Y",
+      "category": "厨房工具",
+      "expectedProduct": "Lodge 铸铁煎锅",
+      "url": "https://www.amazon.com/dp/B0000CCY1Y",
+      "ok": true,
+      "elapsedMs": 3028,
+      "title": "OXO Good Grips Angled Measuring Cups with Markings, Multi Size 3-Piece Set",
+      "featureCount": 7,
+      "specCount": 23,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 3026
+        }
+      ]
+    },
+    {
+      "asin": "B09HM94VDS",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech MX Master 3S",
+      "url": "https://www.amazon.com/dp/B09HM94VDS",
+      "ok": true,
+      "elapsedMs": 2069,
+      "title": "Logitech MX Master 3S Wireless Bluetooth Mouse, Ultra-Fast Scrolling 8K DPI",
+      "featureCount": 8,
+      "specCount": 36,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2069
+        }
+      ]
+    },
+    {
+      "asin": "B00NHQF65S",
+      "category": "玩具",
+      "expectedProduct": "LEGO Classic 10698",
+      "url": "https://www.amazon.com/dp/B00NHQF65S",
+      "ok": true,
+      "elapsedMs": 2243,
+      "title": "LEGO Classic Green Baseplate 2304 Supplement for Building, Playing, and Displaying Creations, 10in x 10in, Large Building Base Accessory for Kids and Adults (1 Piece)",
+      "featureCount": 5,
+      "specCount": 28,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2241
+        }
+      ]
+    },
+    {
+      "asin": "B01N9UJRGG",
+      "category": "家居用品",
+      "expectedProduct": "Amazon Basics 家纺",
+      "url": "https://www.amazon.com/dp/B01N9UJRGG",
+      "ok": false,
+      "elapsedMs": 11678,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 331,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 736,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10610,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B01AKGRTUM",
+      "category": "个护与健康",
+      "expectedProduct": "Philips Sonicare 电动牙刷",
+      "url": "https://www.amazon.com/dp/B01AKGRTUM",
+      "ok": true,
+      "elapsedMs": 2053,
+      "title": "Oral-B Pro 1000 Rechargeable Electric Toothbrush, Black",
+      "featureCount": 7,
+      "specCount": 8,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2053
+        }
+      ]
+    },
+    {
+      "asin": "B08C1W5N87",
+      "category": "电子产品",
+      "expectedProduct": "Fire TV Stick 4K Max",
+      "url": "https://www.amazon.com/dp/B08C1W5N87",
+      "ok": true,
+      "elapsedMs": 2406,
+      "title": "Amazon Fire TV Stick, sharp picture quality, fast streaming, free & live TV, Alexa Voice Remote with TV controls",
+      "featureCount": 8,
+      "specCount": 20,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2406
+        }
+      ]
+    },
+    {
+      "asin": "B00004OCNS",
+      "category": "厨房工具",
+      "expectedProduct": "OXO 量杯",
+      "url": "https://www.amazon.com/dp/B00004OCNS",
+      "ok": true,
+      "elapsedMs": 2852,
+      "title": "OXO Good Grips Balloon Kitchen Whisk - Stainless Steel, 11 Inch",
+      "featureCount": 4,
+      "specCount": 22,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2851
+        }
+      ]
+    },
+    {
+      "asin": "B003NR57BY",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech M510",
+      "url": "https://www.amazon.com/dp/B003NR57BY",
+      "ok": true,
+      "elapsedMs": 2172,
+      "title": "Logitech M510 Wireless Mouse, Black",
+      "featureCount": 1,
+      "specCount": 37,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2171
+        }
+      ]
+    },
+    {
+      "asin": "B076BXKFBH",
+      "category": "玩具",
+      "expectedProduct": "LEGO 经典积木套装",
+      "url": "https://www.amazon.com/dp/B076BXKFBH",
+      "ok": false,
+      "elapsedMs": 11836,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 574,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 729,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10532,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B003USJTYK",
+      "category": "家居用品",
+      "expectedProduct": "Honeywell 风扇",
+      "url": "https://www.amazon.com/dp/B003USJTYK",
+      "ok": false,
+      "elapsedMs": 12035,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 694,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 784,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10557,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B074WBCZJ9",
+      "category": "个护与健康",
+      "expectedProduct": "Oral-B Pro 1000",
+      "url": "https://www.amazon.com/dp/B074WBCZJ9",
+      "ok": false,
+      "elapsedMs": 12034,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 646,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 772,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10615,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B09XS7JWHH",
+      "category": "电子产品",
+      "expectedProduct": "AirPods Pro 第二代",
+      "url": "https://www.amazon.com/dp/B09XS7JWHH",
+      "ok": true,
+      "elapsedMs": 2665,
+      "title": "Sony WH-1000XM5 Premium Noise Cancelling Wireless Headphones, Black",
+      "featureCount": 10,
+      "specCount": 61,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2665
+        }
+      ]
+    },
+    {
+      "asin": "B00004OCKR",
+      "category": "厨房工具",
+      "expectedProduct": "OXO 开罐器",
+      "url": "https://www.amazon.com/dp/B00004OCKR",
+      "ok": true,
+      "elapsedMs": 2916,
+      "title": "OXO Good Grips 6.22 Qt Salad Spinner, Vegetable Washer with Bowl & Strainer",
+      "featureCount": 5,
+      "specCount": 9,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2914
+        }
+      ]
+    },
+    {
+      "asin": "B01M0F0SM6",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech K400 Plus",
+      "url": "https://www.amazon.com/dp/B01M0F0SM6",
+      "ok": false,
+      "elapsedMs": 11473,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 301,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 782,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10390,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B00000DMF5",
+      "category": "玩具",
+      "expectedProduct": "Hasbro Connect 4",
+      "url": "https://www.amazon.com/dp/B00000DMF5",
+      "ok": true,
+      "elapsedMs": 1901,
+      "title": "Hasbro Gaming Candy Land Kingdom of Sweet Adventures Board Game for Kids, Gifts for Boys and Girls, Ages 3 & Up (Amazon Exclusive)",
+      "featureCount": 4,
+      "specCount": 38,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 1901
+        }
+      ]
+    },
+    {
+      "asin": "B01M0L8G28",
+      "category": "家居用品",
+      "expectedProduct": "Levoit 空气净化器",
+      "url": "https://www.amazon.com/dp/B01M0L8G28",
+      "ok": false,
+      "elapsedMs": 13103,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 736,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 1740,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10627,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B07QK3D43Z",
+      "category": "个护与健康",
+      "expectedProduct": "Waterpik 冲牙器",
+      "url": "https://www.amazon.com/dp/B07QK3D43Z",
+      "ok": false,
+      "elapsedMs": 13104,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 803,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 1897,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10402,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B077SNC4WP",
+      "category": "电子产品",
+      "expectedProduct": "JBL Flip 4",
+      "url": "https://www.amazon.com/dp/B077SNC4WP",
+      "ok": false,
+      "elapsedMs": 14474,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 1084,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 2681,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10709,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B00004OCK1",
+      "category": "厨房工具",
+      "expectedProduct": "OXO 厨房手工具",
+      "url": "https://www.amazon.com/dp/B00004OCK1",
+      "ok": true,
+      "elapsedMs": 3365,
+      "title": "OXO Good Grips Stainless Steel Locking Tongs for Cooking,Kitchen Tongs,12in",
+      "featureCount": 6,
+      "specCount": 25,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 3364
+        }
+      ]
+    },
+    {
+      "asin": "B07W6HXZ5J",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech MX Keys",
+      "url": "https://www.amazon.com/dp/B07W6HXZ5J",
+      "ok": false,
+      "elapsedMs": 13483,
+      "code": "PRODUCT_NOT_FOUND",
+      "reason": "商品页面返回 404，其他通道也未取得有效资料。请核对链接或补充商品资料。",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": false,
+          "durationMs": 1212,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "curl",
+          "ok": false,
+          "durationMs": 1816,
+          "reason": "商品页面返回 404"
+        },
+        {
+          "channel": "jina",
+          "ok": false,
+          "durationMs": 10455,
+          "reason": "fetch failed"
+        }
+      ]
+    },
+    {
+      "asin": "B00D8STBHY",
+      "category": "玩具",
+      "expectedProduct": "Mattel UNO",
+      "url": "https://www.amazon.com/dp/B00D8STBHY",
+      "ok": true,
+      "elapsedMs": 2992,
+      "title": "Hasbro Gaming Connect 4 Classic Grid, 4 in a Row Game, Strategy Board Games for Kids, 2 Players for Family and Kids, Easter Gifts for Boys and Girls, Ages 6+",
+      "featureCount": 6,
+      "specCount": 44,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 2978
+        }
+      ]
+    },
+    {
+      "asin": "B07VVK39F7",
+      "category": "家居用品",
+      "expectedProduct": "Levoit Core 300",
+      "url": "https://www.amazon.com/dp/B07VVK39F7",
+      "ok": true,
+      "elapsedMs": 3179,
+      "title": "Levoit Air Purifier for Home Pets Hair Allergens in Bedroom Quiet Purifiers",
+      "featureCount": 8,
+      "specCount": 34,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 3179
+        }
+      ]
+    },
+    {
+      "asin": "B01M4MCUAF",
+      "category": "个护与健康",
+      "expectedProduct": "CeraVe 保湿乳液",
+      "url": "https://www.amazon.com/dp/B01M4MCUAF",
+      "ok": true,
+      "elapsedMs": 3004,
+      "title": "TruSkin Vitamin C Serum for Face with Hyaluronic Acid - 1 fl oz",
+      "featureCount": 5,
+      "specCount": 7,
+      "channel": "node",
+      "attempts": [
+        {
+          "channel": "node",
+          "ok": true,
+          "durationMs": 3003
+        }
+      ]
+    }
+  ],
+  "finishedAt": "2026-11-27T07:13:18.222Z",
+  "summary": {
+    "success": 18,
+    "title": 18,
+    "features": 18,
+    "specs": 18,
+    "channel": {
+      "node": 18
+    },
+    "failures": {
+      "PRODUCT_NOT_FOUND": 12
+    }
+  }
+}

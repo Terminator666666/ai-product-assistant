@@ -1,0 +1,188 @@
+{
+  "registeredAt": "2026-11-27T07:10:18.683Z",
+  "marketplace": "www.amazon.com",
+  "selection": "根据对 Amazon.com 公开目录商品及商品编号的既有认识，从六类各固定五个候选，再按品类轮转排列，覆盖多品牌和不同商品形态。编号和标签是待核实线索，未通过实时访问或采集器先行筛选。每条链接即本轮拟核对的公开目录来源。",
+  "retention": "保留全部候选及固定顺序。实际链接身份、标题与可用性以首次运行观察为准，失败或标签不符均原样留档。",
+  "samples": [
+    {
+      "asin": "B0BLS3Y632",
+      "category": "电子产品",
+      "expectedProduct": "Echo Dot 第五代",
+      "url": "https://www.amazon.com/dp/B0BLS3Y632"
+    },
+    {
+      "asin": "B0002YTGIQ",
+      "category": "厨房工具",
+      "expectedProduct": "Microplane 刨丝器",
+      "url": "https://www.amazon.com/dp/B0002YTGIQ"
+    },
+    {
+      "asin": "B07W6JMMVJ",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech MX Master 3",
+      "url": "https://www.amazon.com/dp/B07W6JMMVJ"
+    },
+    {
+      "asin": "B00J4S9610",
+      "category": "玩具",
+      "expectedProduct": "LEGO Classic 10696",
+      "url": "https://www.amazon.com/dp/B00J4S9610"
+    },
+    {
+      "asin": "B073Q972JJ",
+      "category": "家居用品",
+      "expectedProduct": "Amazon Basics 床品",
+      "url": "https://www.amazon.com/dp/B073Q972JJ"
+    },
+    {
+      "asin": "B078GVH2VJ",
+      "category": "个护与健康",
+      "expectedProduct": "Philips OneBlade",
+      "url": "https://www.amazon.com/dp/B078GVH2VJ"
+    },
+    {
+      "asin": "B07PXGQC1Q",
+      "category": "电子产品",
+      "expectedProduct": "Echo Studio",
+      "url": "https://www.amazon.com/dp/B07PXGQC1Q"
+    },
+    {
+      "asin": "B0000CCY1Y",
+      "category": "厨房工具",
+      "expectedProduct": "Lodge 铸铁煎锅",
+      "url": "https://www.amazon.com/dp/B0000CCY1Y"
+    },
+    {
+      "asin": "B09HM94VDS",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech MX Master 3S",
+      "url": "https://www.amazon.com/dp/B09HM94VDS"
+    },
+    {
+      "asin": "B00NHQF65S",
+      "category": "玩具",
+      "expectedProduct": "LEGO Classic 10698",
+      "url": "https://www.amazon.com/dp/B00NHQF65S"
+    },
+    {
+      "asin": "B01N9UJRGG",
+      "category": "家居用品",
+      "expectedProduct": "Amazon Basics 家纺",
+      "url": "https://www.amazon.com/dp/B01N9UJRGG"
+    },
+    {
+      "asin": "B01AKGRTUM",
+      "category": "个护与健康",
+      "expectedProduct": "Philips Sonicare 电动牙刷",
+      "url": "https://www.amazon.com/dp/B01AKGRTUM"
+    },
+    {
+      "asin": "B08C1W5N87",
+      "category": "电子产品",
+      "expectedProduct": "Fire TV Stick 4K Max",
+      "url": "https://www.amazon.com/dp/B08C1W5N87"
+    },
+    {
+      "asin": "B00004OCNS",
+      "category": "厨房工具",
+      "expectedProduct": "OXO 量杯",
+      "url": "https://www.amazon.com/dp/B00004OCNS"
+    },
+    {
+      "asin": "B003NR57BY",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech M510",
+      "url": "https://www.amazon.com/dp/B003NR57BY"
+    },
+    {
+      "asin": "B076BXKFBH",
+      "category": "玩具",
+      "expectedProduct": "LEGO 经典积木套装",
+      "url": "https://www.amazon.com/dp/B076BXKFBH"
+    },
+    {
+      "asin": "B003USJTYK",
+      "category": "家居用品",
+      "expectedProduct": "Honeywell 风扇",
+      "url": "https://www.amazon.com/dp/B003USJTYK"
+    },
+    {
+      "asin": "B074WBCZJ9",
+      "category": "个护与健康",
+      "expectedProduct": "Oral-B Pro 1000",
+      "url": "https://www.amazon.com/dp/B074WBCZJ9"
+    },
+    {
+      "asin": "B09XS7JWHH",
+      "category": "电子产品",
+      "expectedProduct": "AirPods Pro 第二代",
+      "url": "https://www.amazon.com/dp/B09XS7JWHH"
+    },
+    {
+      "asin": "B00004OCKR",
+      "category": "厨房工具",
+      "expectedProduct": "OXO 开罐器",
+      "url": "https://www.amazon.com/dp/B00004OCKR"
+    },
+    {
+      "asin": "B01M0F0SM6",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech K400 Plus",
+      "url": "https://www.amazon.com/dp/B01M0F0SM6"
+    },
+    {
+      "asin": "B00000DMF5",
+      "category": "玩具",
+      "expectedProduct": "Hasbro Connect 4",
+      "url": "https://www.amazon.com/dp/B00000DMF5"
+    },
+    {
+      "asin": "B01M0L8G28",
+      "category": "家居用品",
+      "expectedProduct": "Levoit 空气净化器",
+      "url": "https://www.amazon.com/dp/B01M0L8G28"
+    },
+    {
+      "asin": "B07QK3D43Z",
+      "category": "个护与健康",
+      "expectedProduct": "Waterpik 冲牙器",
+      "url": "https://www.amazon.com/dp/B07QK3D43Z"
+    },
+    {
+      "asin": "B077SNC4WP",
+      "category": "电子产品",
+      "expectedProduct": "JBL Flip 4",
+      "url": "https://www.amazon.com/dp/B077SNC4WP"
+    },
+    {
+      "asin": "B00004OCK1",
+      "category": "厨房工具",
+      "expectedProduct": "OXO 厨房手工具",
+      "url": "https://www.amazon.com/dp/B00004OCK1"
+    },
+    {
+      "asin": "B07W6HXZ5J",
+      "category": "电脑外设",
+      "expectedProduct": "Logitech MX Keys",
+      "url": "https://www.amazon.com/dp/B07W6HXZ5J"
+    },
+    {
+      "asin": "B00D8STBHY",
+      "category": "玩具",
+      "expectedProduct": "Mattel UNO",
+      "url": "https://www.amazon.com/dp/B00D8STBHY"
+    },
+    {
+      "asin": "B07VVK39F7",
+      "category": "家居用品",
+      "expectedProduct": "Levoit Core 300",
+      "url": "https://www.amazon.com/dp/B07VVK39F7"
+    },
+    {
+      "asin": "B01M4MCUAF",
+      "category": "个护与健康",
+      "expectedProduct": "CeraVe 保湿乳液",
+      "url": "https://www.amazon.com/dp/B01M4MCUAF"
+    }
+  ]
+}

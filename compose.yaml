@@ -1,0 +1,17 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env
+    environment:
+      NODE_ENV: production
+      DATA_DIR: /app/data
+      PORT: "3000"
+    volumes:
+      - product-data:/app/data
+    restart: unless-stopped
+    stop_grace_period: 15s
+
+volumes:
+  product-data:
