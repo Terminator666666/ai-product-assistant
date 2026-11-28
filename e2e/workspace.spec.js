@@ -126,7 +126,7 @@ test('failed generation preserves editable drafts and honest diagnostics across 
  await expect(page.locator('#draft-title')).toHaveText('待修改草稿');
  await expect(page.locator('#screen')).not.toContainText('fixture private transport details');
  expect(await page.locator('.task-summary').evaluate(node=>[...node.childNodes].some(child=>child.nodeType===Node.TEXT_NODE&&child.textContent.trim()==='null'))).toBe(false);
- await expect(page.getByText('仅文字规则通过，完整分析尚未完成。',{exact:true})).toBeVisible();
+ await expect(page.getByText('文字检查已通过，可重试完成商品分析。',{exact:true})).toBeVisible();
  await expect(page.getByText(/按每秒 5 字估算/).first()).toBeVisible();
  await page.getByText('任务详情',{exact:true}).click();
  await expect(page.getByText(/已报告用量（1 \/ 2 次请求）/)).toBeVisible();
@@ -139,7 +139,7 @@ test('failed generation preserves editable drafts and honest diagnostics across 
  await expect(page.getByRole('button',{name:'复检并保存草稿'})).toBeDisabled();
  await page.locator('#draft-text').fill('露营想找个座位？这把椅子承重999kg。');
  await page.getByRole('button',{name:'复检并保存草稿'}).click();
- await expect(page.getByText('未完成创作验收的草稿。',{exact:true})).toBeVisible();
+ await expect(page.getByText('草稿已保存，请按下面的问题修改。',{exact:true})).toBeVisible();
  await page.locator('summary').filter({hasText:'检查详情'}).click();
  await expect(page.getByText('待核实：999kg',{exact:true})).toBeVisible();
  const download=page.waitForEvent('download');

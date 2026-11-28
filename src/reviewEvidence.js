@@ -39,7 +39,7 @@ function reviewMetadata(reviews, asin) {
   return {asin,sampleSize:reviews.length,ratedCount:rated.length,
     averageRating:rated.length?Number((rated.reduce((sum,r)=>sum+r.rating,0)/rated.length).toFixed(2)):null,
     datedCount:dated.length,dateRange:dated.length?{from:dated[0],to:dated.at(-1)}:null,
-    sampling:'user_provided',detail:'用户导入的评论样本，来源与购买身份未经独立核实；主题仅描述这批原文，不能代表全部买家。'};
+    sampling:'user_provided',detail:'分析范围：用户导入的评论样本。来源和购买身份待核实。'};
 }
 
 function attachReviewEvidence(product, reviews = []) {
@@ -47,12 +47,12 @@ function attachReviewEvidence(product, reviews = []) {
     reviewMetadata:reviews.length?reviewMetadata(reviews,product.asin):null,
     evidence:[...(product.evidence||[]).filter(e=>!/^R\d+$/.test(e.id)),...reviews.map(review=>({
       id:review.id,field:`reviews.${review.id}`,label:`用户导入评论 ${review.id.slice(1)}`,text:review.text,
-      sourceType:'user_review_import',sourceUrl:review.sourceUrl,location:'用户提供的评论原文；非自动获取'}))]};
+      sourceType:'user_review_import',sourceUrl:review.sourceUrl,location:'用户导入的评论原文'}))]};
 }
 
 function summarizeReviews(themes, product) {
   const reviews=product.reviews||[];
-  if(!reviews.length)return {status:'not_provided',detail:'本次未导入可关联的评论原文；人群与需求是基于商品功能的分析，不是买家统计。'};
+  if(!reviews.length)return {status:'not_provided',detail:'本次未导入评论，人群与需求分析依据商品功能。'};
   if(!Array.isArray(themes)||!themes.length||themes.length>6)throw invalid('评论分析需要1至6个有原文引用的主题。');
   const byId=new Map(reviews.map(r=>[r.id,r]));
   const normalized=themes.map(theme=>{

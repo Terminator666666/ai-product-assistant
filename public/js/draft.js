@@ -89,7 +89,7 @@ export function draftView(task, { limit, speechRate, onSaved }) {
   return el('section', { class: 'work-section draft-section', 'aria-labelledby': 'draft-title' },
     el('h2', { id: 'draft-title', tabindex: '-1' }, '待修改草稿'),
     el('p', { class: 'draft-state' }, qualityCheck?.passed
-      ? '仅文字规则通过，完整分析尚未完成。' : '未完成创作验收的草稿。'),
+      ? '文字检查已通过，可重试完成商品分析。' : '草稿已保存，请按下面的问题修改。'),
     items(issues).length ? list(issues) : null,
     el('div', { class: 'script-panel' },
       original, editor,

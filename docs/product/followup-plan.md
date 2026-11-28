@@ -15,7 +15,7 @@
 
 - `task.diagnostics={attempts:[{number,startedAt,finishedAt,status,stages:[{stage,durationMs}],modelCalls,usage:{inputTokens,outputTokens,reportedCalls},errorCode}],totalModelCalls}`。
 - 由实际阶段推进计算时长，重复同stage消息不重置计时；每次retry新增attempt，不覆盖前次。
-- 模型分析器 `options.onUsage({model,inputTokens,outputTokens})` 每收到可计量响应回调；未报告的token为未知，不冒充零费用。失败也保留已知用量。
+- 模型分析器 `options.onUsage({model,inputTokens,outputTokens})` 每收到可计量响应回调；未报告的token显示未知。失败也保留已知用量。
 - 前端“任务详情”展示本次阶段时长、尝试次数、累计真实请求次数、已报告token量；完成页也可查看。无费率不展示金额。
 - `SPEECH_CHARACTERS_PER_SECOND` 范围2..8默认4；/api/config增加speechCharactersPerSecond。qualityCheck加入估算语速，开头/整稿粗略时长和对应说明。
 - 身份隔离适用于全部新接口；变更限流仍生效；错误与用量不含密钥或原始供应商响应。
@@ -24,7 +24,7 @@
 
 - 预先锁定30个不同商品候选，至少6品类，不消耗模型额度；以当前采集器执行，原样保留无效/404/拦截失败并单列，不能事后只筛成功。
 - 本地测试明确区别最终部署地区盲测。报告首次成功率、可确认标题/功能覆盖、失败通道原因和采集耗时样本，不误称P95长期性能。
-- 根据六份已有真实输出生成静态人工评审表，给两名评审的空白判断栏及原稿/来源。不能填写虚假人评，不建立新的对外服务。
+- 根据六份已有真实输出生成静态人工评审表，给两名评审的空白判断栏及原稿/来源。评审填写实际意见，表格通过本地静态页面打开。
 
 ## 测试与文件归属
 

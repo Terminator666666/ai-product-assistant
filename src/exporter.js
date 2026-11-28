@@ -44,8 +44,7 @@ function exportTask(task, format = 'markdown') {
     '## 当前表达角度', '',
     ...(selected?[
       field('当前角度',selected.angle),field('选择理由',selected.reason),
-      field('角度依据',(selected.evidenceIds||[]).join('、')),
-      '这是选稿建议，实际效果还需要试读和发布验证。'
+      field('角度依据',(selected.evidenceIds||[]).join('、'))
     ]:['这份稿件没有对应的角度说明，请结合正文重新判断。']), '',
     '## 版本与来源', '',
     field('版本', version.id),
@@ -123,7 +122,7 @@ function exportDraft(task) {
     field('任务状态', task.error?.message),
     ...(draft.issues || []).map(issue => field('待处理', issue)), '',
     '## 当前规则检查', '',
-    field('结果', quality.passed ? '仅文字规则通过，完整分析尚未完成' : '请查看规则检查结果'),
+    field('结果', quality.passed ? '文字检查已通过，可重试完成商品分析' : '请查看规则检查结果'),
     ...qualityLines(quality)
   ];
   return {

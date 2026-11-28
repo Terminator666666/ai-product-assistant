@@ -139,7 +139,7 @@ function normalizeResult(parsed, product, visionState, options = {}) {
       unsuitableFor:(Array.isArray(analysis.unsuitableFor)?analysis.unsuitableFor:[]).filter(x=>typeof x==='string'&&x.trim()).slice(0,4)},
     videoScript:audited.script,videoScriptHook:audited.hook,videoScriptLength:countCharacters(audited.script),qualityCheck:audited.qualityCheck,
     hooks,storyboard:storyboard(parsed.storyboard,audited.script),
-    vision:{status:visionState.included?(observations.length?'analyzed':'unavailable'):visionState.status,observations,conflicts:visualConflicts,reason:visionState.included?(observations.length?'图片观察来自本次实际图像输入，非性能实测。':'已传入图片，但模型未提供可核对的观察。'):visionState.reason},
+    vision:{status:visionState.included?(observations.length?'analyzed':'unavailable'):visionState.status,observations,conflicts:visualConflicts,reason:visionState.included?(observations.length?'图片观察来自本次输入的商品主图。':'已传入图片，但模型未提供可核对的观察。'):visionState.reason},
     reviewAnalysis:summarizeReviews(parsed.reviewThemes,product)
   };
 }
@@ -236,7 +236,7 @@ async function analyzeProductWithLlm(rawProduct, llmCaller = callChatCompletion,
         : Object.hasOwn(requestIssues,err.code)?requestIssues[err.code]:'本次创作请求未完成，已有草稿仍保留，请查看任务详情。';
       issues.push(issue);
       if(draft){
-        draft.issues=[...new Set(['这份草稿尚未通过全部检查，即使文字检查通过，也仍是未完成任务。',...issues])];
+        draft.issues=[...new Set(['任务未完成，草稿已保存。请根据下列问题修改。',...issues])];
         if(!options.signal?.aborted)await options.onDraft?.(draft);
       }
       const imageFallback=Boolean(image&&err.code==='MODEL_HTTP_ERROR'&&[400,415,422].includes(err.status));
@@ -280,7 +280,7 @@ async function analyzeProductWithLlm(rawProduct, llmCaller = callChatCompletion,
   }
   const error=new Error(`未能生成通过检查的完整结果：${lastError?.message||'请重试'}`);
   error.code=lastError?.code||'CONTENT_INVALID';error.usage=usage;
-  if(draft)error.draft={...draft,issues:[...new Set(['这份草稿尚未通过全部检查，即使文字检查通过，也仍是未完成任务。',...issues])]};
+  if(draft)error.draft={...draft,issues:[...new Set(['任务未完成，草稿已保存。请根据下列问题修改。',...issues])]};
   throw error;
 }
 

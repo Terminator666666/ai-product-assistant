@@ -114,20 +114,20 @@ function auditScript(raw, product = {}, options = {}) {
     {id:'length',label:'文案非空且不超过 150 字',passed:lengthOk,detail:`${countCharacters(script)} / 150 字（含标点与空格）`},
     {id:'language',label:'中文口播',passed:chineseChars>=4 && chineseChars/Math.max(1,countCharacters(script))>=0.15,detail:'检查中文字符比例，保留品牌及型号'},
     {id:'complete',label:'完整收尾',passed:/[。！？!?！]$/.test(script),detail:'文案需要完整结束，不能以截断半句交付'},
-    {id:'narration',label:'口播未混入明确拍摄指令',passed:!productionDirection,detail:productionDirection?'请把拍摄、镜头或字幕操作移到分镜，正文只保留面向观众的讲述。':'未发现规则覆盖的拍摄指令；是否自然好读仍需人工判断。'},
-    {id:'numbers',label:'已识别的数字参数有来源',passed:unverifiedNumbers.length===0,detail:unverifiedNumbers.length?`待核实：${[...new Set(unverifiedNumbers)].join('、')}`:'按数值、单位及可识别属性比对；不代表所有事实均已核实'},
-    {id:'claims',label:'未发现规则覆盖的夸大或虚构体验',passed:absoluteClaims.length===0&&!ungroundedTestimonials,detail:absoluteClaims.length?absoluteClaims.join('、'):ungroundedTestimonials?'请移除未经用户材料支持的亲历、销量或保证性描述':'规则范围内未发现；非广告合规认证'},
-    {id:'opening',label:'有场景或问题式开头',passed:hasHook,detail:'只检查句式，是否吸引人还要试读判断'}
+    {id:'narration',label:'口播未混入明确拍摄指令',passed:!productionDirection,detail:productionDirection?'请把拍摄、镜头或字幕操作移到分镜，正文只保留面向观众的讲述。':'已检查拍摄、镜头和字幕操作语句。'},
+    {id:'numbers',label:'已识别的数字参数有来源',passed:unverifiedNumbers.length===0,detail:unverifiedNumbers.length?`待核实：${[...new Set(unverifiedNumbers)].join('、')}`:'已按数值、单位和可识别属性比对来源'},
+    {id:'claims',label:'未发现规则覆盖的夸大或虚构体验',passed:absoluteClaims.length===0&&!ungroundedTestimonials,detail:absoluteClaims.length?absoluteClaims.join('、'):ungroundedTestimonials?'请移除未经用户材料支持的亲历、销量或保证性描述':'已检查常见极限词、销量和亲历表述'},
+    {id:'opening',label:'有场景或问题式开头',passed:hasHook,detail:'已检查开头句式，建议试读确认节奏'}
   ];
   if(disputedEvidence.length){
     const colorGroups=[/\bred\b|红色/i,/\bgreen\b|绿色/i,/\bblue\b|蓝色/i,/\bblack\b|黑色/i,/\bwhite\b|白色/i,/\byellow\b|黄色/i,/\bpink\b|粉色/i,/\bbrown\b|棕色/i,/\bpurple\b|紫色/i,/\borange\b|橙色/i];
     const colorDispute=colorGroups.some(group=>disputedEvidence.some(e=>group.test(e.text))||(product.visualConflicts||[]).some(c=>group.test(c.detail||'')));
     const colorConflict=colorDispute&&colorGroups.some(group=>group.test(script));
-    hardChecks.push({id:'source_conflict',label:'未使用已报告的争议属性',passed:!colorConflict,detail:colorConflict?'文案包含图文差异中尚未确认的颜色。':'已报告的争议字段不作为参数依据；其他语义差异仍需人工核对。'});
+    hardChecks.push({id:'source_conflict',label:'未使用已报告的争议属性',passed:!colorConflict,detail:colorConflict?'文案包含图文差异中尚未确认的颜色。':'检查时已排除有争议的资料字段。'});
   }
   const advisories = [
-    `钩子约 ${hookSeconds} 秒，整稿约 ${scriptSeconds} 秒，按每秒 ${speechRate} 字估算；英文、数字与停顿会改变时长，未验证真实配音。`,
-    '这些检查没有实际测试商品性能，发布前请核对表述与画面。'
+    `钩子约 ${hookSeconds} 秒，整稿约 ${scriptSeconds} 秒，按每秒 ${speechRate} 字估算；试读时留意英文、数字和停顿。`,
+    '发布前请对照商品原文核对参数和画面。'
   ];
   if (!hasHook) advisories.push('钩子待优化：请使用具体场景或购买者的问题，避免普通介绍句。');
   if (hookSeconds>5) advisories.push('建议缩短开头，让核心问题更早出现。');

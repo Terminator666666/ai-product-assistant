@@ -10,7 +10,7 @@
 {"reviews":{"asin":"B0CXT9RSGQ","items":[{"text":"用户持有的原始评论正文","rating":4,"date":"2026-11-01","sourceUrl":"https://www.amazon.com/gp/customer-reviews/R123"}]}}
 ```
 
-- ASIN必须与输入商品编号相同；1..50条；正文8..2000 Unicode字符；总正文≤30000字符；rating可省略，否则整数1..5；date可省略，否则有效YYYY-MM-DD、不晚于客户端约定的Asia/Shanghai当日；sourceUrl可省略，否则HTTPS官方Amazon同站域名的/gp/customer-reviews/评论编号或/product-reviews/同商品编号路径。用户明确提供，不宣称自动采集或购买身份已验证。
+- ASIN必须与输入商品编号相同；1..50条；正文8..2000 Unicode字符；总正文≤30000字符；rating可省略，否则整数1..5；date可省略，否则有效YYYY-MM-DD、不晚于客户端约定的Asia/Shanghai当日；sourceUrl可省略，否则HTTPS官方Amazon同站域名的/gp/customer-reviews/评论编号或/product-reviews/同商品编号路径。记录用户导入来源和待核验的购买身份。
 - 归一化去除完全重复正文，保留 `reviews:[{id:'R1',text,rating:null|1..5,date:null|string,sourceUrl:''|url}]`；HTML作为文本；导入不触发远程抓取。
 - `reviewMetadata={asin,sampleSize,ratedCount,averageRating:null|number,dateRange:{from,to}|null,sampling:'user_provided',detail}`；缺失日期不推定完整采样范围。
 - 全部评论加入rawProduct.evidence，ID为R1..、sourceType:'user_review_import'；F参数依据保持原含义。评论中出现的性能数字不得成为商品事实的依据。
@@ -24,7 +24,7 @@
 
 - URL规范化明确保留安全变体参数（th,psc,variation,variant），不保留追踪参数。
 - 页面隐藏ASIN、当前商品表单、规格ASIN或canonical能提供当前身份时，若与请求ASIN不同则不作为正确商品静默成功，尝试备用；全部不符返回PRODUCT_IDENTITY_MISMATCH并提示核对变体。不能用推荐区任意dp链接判断身份。
-- 没有可确认ASIN时不冒充已确认，source.identity.status='unverified'并提示；有一致身份则verified。多条当前身份冲突则明确拒绝。
+- 页面缺少可确认ASIN时，source.identity.status='unverified'并提示；有一致身份则verified。多条当前身份冲突则明确拒绝。
 - 有限页面响应大小，Curl禁用非HTTP/HTTPS重定向；不引入任意地址采集功能。
 
 ## 文件归属与验证
@@ -33,7 +33,7 @@
 - UI代理：`public/**`，严格按上述合同；不改后端。
 - 采集代理：`src/urlParser.js`,`src/amazonFetcher.js`,`test/collection.test.js`，身份与变体及响应边界；不改productEvidence。
 - 容器代理：现有Dockerfile/compose的无密钥构建运行验证及报告，不替换为来源不明镜像，不更改系统代理。镜像存D:\DockerDesktopWSL。注册表不可达时保留事实，准备D盘交付包。
-- 新行为先写失败回归，再实现；全套单元/API与浏览器回归，评论夹具明确是合成测试材料，不宣称真实用户评审。需要时做一次有限真实模型调用验证新JSON合同。
+- 新行为先写失败回归，再实现；全套单元/API与浏览器回归，评论夹具明确是合成测试材料，与真实用户评审分开记录。需要时做一次有限真实模型调用验证新JSON合同。
 
 ## 执行结果
 
@@ -41,4 +41,4 @@
 
 最终自动化验证：78项单元/API与6项浏览器测试通过。一次真实模型调用通过新合同（111字主稿，使用明确标注的合成评论），三个真实商品重新采集并确认ASIN一致。独立复核三个P2均关闭。详细证据见 `docs/validation/verification.md`。
 
-交付脚本生成D盘源码ZIP并逐文件复核，排除实际密钥与用户数据。Docker配置静态校验通过；官方注册表超时使容器运行验收仍未完成。公网网址、GitHub远程链接、最终地区盲测和真实人评尚未落实，不把这些条件标为完成。
+交付脚本生成D盘源码ZIP并逐文件复核，排除实际密钥与用户数据。Docker配置静态校验通过；官方注册表超时使容器运行验收仍未完成。公网网址、GitHub远程链接、最终地区盲测和真实人评尚未落实，这些事项列为待完成。

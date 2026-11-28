@@ -30,7 +30,7 @@ function reviewDetails(task) {
   const range = period && period.from !== period.to ? `${period.from} 至 ${period.to}` : period?.from;
   const themes = items(analysis?.themes);
   return el('div', {},
-    el('p', { class: 'muted' }, '这里只分析你导入的评论，未核实来源或购买身份，也不能据此判断全部买家的评价。'),
+    el('p', { class: 'muted' }, '分析范围：本次导入的评论。来源和购买身份待核实。'),
     metadata([
       ['导入样本', `${summary.sampleSize} 条`],
       ['评分覆盖', `${summary.ratedCount} 条有评分，${summary.sampleSize - summary.ratedCount} 条缺失`],
@@ -132,7 +132,7 @@ export function productDetails(task) {
     issues('来源冲突', conflicts),
     details('图片与评论',
       el('h3', {}, '图片观察'),
-      hasObservations ? el('p', { class: 'muted' }, '以下内容来自商品主图，只说明可见外观，不证明性能。') : null,
+      hasObservations ? el('p', { class: 'muted' }, '主图中的外观与可见结构') : null,
       hasObservations ? list(observations) : null,
       hasObservations ? externalLink(raw.imageUrl, '查看商品主图') : null,
       hasObservations ? null : el('p', { class: 'muted' }, vision?.status === 'analyzed'
