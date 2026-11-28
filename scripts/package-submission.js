@@ -8,8 +8,12 @@ const artifacts = path.join(root, 'artifacts');
 const archive = path.join(artifacts, 'submission.zip');
 const report = 'docs/validation/submission-package.md';
 const files = [
-  '.dockerignore', '.env.example', '.gitignore', '.npmrc', 'Dockerfile',
-  'README.md', 'RUNNING.md', 'PRODUCT.md', 'DESIGN.md', '题目符合性分析.md', 'compose.yaml', 'package-lock.json', 'package.json', 'playwright.config.js'
+  '.dockerignore', '.env.example', '.gitignore', 'Dockerfile',
+  'README.md', 'RUNNING.md', 'compose.yaml', 'package-lock.json', 'package.json', 'playwright.config.js',
+  'docs/SUBMISSION.md',
+  // Preserve declared npm commands and modules imported by the tests.
+  'scripts/validate-live.js', 'scripts/operations-report.js',
+  'scripts/verify-export-content.js', 'scripts/package-submission.js'
 ];
 
 function collect(directory, include) {
@@ -23,17 +27,9 @@ function collect(directory, include) {
   }
 }
 
-for (const directory of ['src', 'public', 'test', 'e2e', 'scripts']) {
-  collect(directory, file => /\.(?:js|cjs|mjs|css|html|svg|ps1)$/i.test(file));
+for (const directory of ['src', 'public', 'test', 'e2e']) {
+  collect(directory, file => /\.(?:js|cjs|mjs|css|html|svg)$/i.test(file));
 }
-collect('docs', file => (
-  (file.endsWith('.md') && file !== report) ||
-  file === 'docs/validation/human-review.html' ||
-  /^docs\/validation\/expanded-links-(?:manifest|summary)\.json$/.test(file) ||
-  file === 'docs/validation/dependency-diagnosis-summary.json' ||
-  file === 'docs/validation/local-public-summary.json' ||
-  /^docs\/validation\/collection-(?:discovered-)?(?:manifest|run-[\dTZ-]+)\.json$/.test(file)
-));
 
 const entries = files.sort().map(relativePath => {
   if (/(?:^|[\/._-])(?:credentials?|secrets?|sessions?)(?:[\/._-]|$)/i.test(relativePath)) {
@@ -106,11 +102,12 @@ try {
   if (result.status !== 0) throw new Error(result.stderr || `ZIP worker exited with ${result.status}`);
   const checksum = createHash('sha256').update(fs.readFileSync(stagedZip)).digest('hex');
   fs.renameSync(stagedZip, archive);
+  fs.mkdirSync(path.dirname(path.join(root, report)), { recursive: true });
   const manifest = [
     '# 源码交付包', '',
     '在项目根目录运行 `node scripts/package-submission.js` 生成 `artifacts/submission.zip`，需要 Node.js 和 Windows PowerShell。', '',
     `ZIP SHA-256 为 \`${checksum}\`，共 ${entries.length} 个文件。脚本生成后逐条复读 ZIP，并校验文件名和 SHA-256。`, '',
-    '收录应用源码、测试、交付脚本、配置样例和验证文档。文件允许清单排除真实 `.env`、任务与会话数据、依赖目录、构建产物、浏览器测试产物、运行日志以及原始模型调用记录。校验报告保存在 ZIP 外。', '',
+    '收录运行源码、配置样例、测试、四个配套脚本、README、运行步骤和简明交付说明。开发计划、逐轮审查、技能记录、面试提纲、诊断原始数据、空白评审表及本机隧道管理工具保留在本地。真实 `.env`、任务数据、依赖和运行产物不进入 ZIP。', '',
     '## 文件清单', '',
     '| 路径 | SHA-256 |', '| --- | --- |',
     ...entries.map(({ relativePath, hash }) => `| \`${relativePath}\` | \`${hash}\` |`), ''
