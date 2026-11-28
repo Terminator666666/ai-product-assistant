@@ -9,7 +9,7 @@ const archive = path.join(artifacts, 'submission.zip');
 const report = 'docs/validation/submission-package.md';
 const files = [
   '.dockerignore', '.env.example', '.gitignore', '.npmrc', 'Dockerfile',
-  'README.md', 'PRODUCT.md', 'DESIGN.md', '题目符合性分析.md', 'compose.yaml', 'package-lock.json', 'package.json', 'playwright.config.js'
+  'README.md', 'RUNNING.md', 'PRODUCT.md', 'DESIGN.md', '题目符合性分析.md', 'compose.yaml', 'package-lock.json', 'package.json', 'playwright.config.js'
 ];
 
 function collect(directory, include) {

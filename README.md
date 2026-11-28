@@ -4,6 +4,8 @@
 
 [在线试用](https://instrumental-leading-miles-educational.trycloudflare.com) · [GitHub 源码](https://github.com/Terminator666666/ai-product-assistant) · [设计取舍](docs/product/decisions.md) · [测试记录](docs/validation/verification.md)
 
+首次运行可直接看[运行步骤](RUNNING.md)，分别说明当前电脑试用和解压源码后的安装方法。
+
 试用服务运行在本机，通过 Cloudflare 临时隧道开放。电脑需要保持开机联网，地址可能失效或变化。当前地址于2026-11-28更新，提交前请再次检查。
 
 ## 怎么使用
